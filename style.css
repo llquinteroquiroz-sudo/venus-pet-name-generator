@@ -1,0 +1,560 @@
+
+/* Interaction 1: I chose dark cherry and pink for my retro boutique theme. */
+:root {
+  --dark-cherry: #451b2a;
+  --deep-cherry: #2a0f1b;
+  --cherry: #772f48;
+  --rose: #a85878;
+  --dusty-pink: #d993ad;
+  --light-pink: #f9f1f5;
+  --soft-rose: #f2dce5;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--dark-cherry);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+
+  /* I added a subtle checker pattern to make the background feel retro. */
+  background-color: var(--dark-cherry);
+  background-image:
+    linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.025) 25%,
+      transparent 25%,
+      transparent 75%,
+      rgba(255, 255, 255, 0.025) 75%
+    ),
+    linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.025) 25%,
+      transparent 25%,
+      transparent 75%,
+      rgba(255, 255, 255, 0.025) 75%
+    );
+
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+/* I kept the entire website centered inside one main frame. */
+.page-shell {
+  width: min(100% - 36px, 1080px);
+  margin: 35px auto;
+  background: var(--light-pink);
+  border: 5px solid var(--dusty-pink);
+  box-shadow: 10px 10px 0 var(--deep-cherry);
+  overflow: hidden;
+}
+
+/* Retro header */
+.site-header {
+  background: var(--dark-cherry);
+  color: var(--white);
+}
+
+.top-strip {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 24px;
+  background: var(--deep-cherry);
+  border-bottom: 2px solid var(--dusty-pink);
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.edition {
+  color: var(--dusty-pink);
+}
+
+.hero {
+  padding: 35px 20px 42px;
+  text-align: center;
+  background:
+    radial-gradient(
+      circle at 50% 80%,
+      #772f48 0%,
+      var(--dark-cherry) 65%
+    );
+}
+
+.hero-icons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 18px;
+  color: var(--dusty-pink);
+  font-size: 1.5rem;
+}
+
+.hero-icons span:nth-child(2),
+.hero-icons span:nth-child(4) {
+  font-size: 2.3rem;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: #ffd1e2;
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Courier New", monospace;
+}
+
+h1 {
+  margin: 0;
+  color: var(--white);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.17;
+  letter-spacing: -1px;
+  text-shadow: 4px 4px 0 #260e18;
+}
+
+.tagline {
+  max-width: 470px;
+  margin: 18px auto 0;
+  color: #f8dce8;
+  font-size: 1rem;
+}
+
+.hero-tags {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.hero-tags span {
+  padding: 7px 12px;
+  color: var(--dark-cherry);
+  background: var(--dusty-pink);
+  border: 2px solid #f8dce8;
+  font-family: "Courier New", monospace;
+  font-size: 0.75rem;
+  font-weight: bold;
+  box-shadow: 3px 3px 0 var(--deep-cherry);
+}
+
+/* Interaction 1: I used CSS Grid to organize the generator and result. */
+.main-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 22px;
+  padding: 28px;
+}
+
+.panel {
+  min-width: 0;
+  padding: 24px;
+  background: var(--white);
+  border: 3px solid var(--cherry);
+  box-shadow: 5px 5px 0 var(--dusty-pink);
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed var(--dusty-pink);
+}
+
+.panel-icon {
+  color: var(--rose);
+  font-size: 1.3rem;
+}
+
+.panel-heading h2 {
+  flex: 1;
+  margin: 0;
+  color: var(--dark-cherry);
+  font-size: 1.25rem;
+}
+
+.panel-number {
+  color: var(--rose);
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+}
+
+.panel-description {
+  margin: 18px 0 24px;
+  color: #684659;
+  font-size: 0.95rem;
+}
+
+/* I made both dropdowns match the boutique design. */
+.field {
+  margin-bottom: 24px;
+}
+
+label {
+  display: block;
+  margin-bottom: 9px;
+  font-family: "Courier New", monospace;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+select {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px;
+  color: var(--dark-cherry);
+  background: var(--light-pink);
+  border: 2px solid var(--cherry);
+  border-radius: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* I kept all my buttons consistent with the retro style. */
+.pixel-button {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  padding: 12px;
+  border: 3px solid var(--dark-cherry);
+  border-radius: 0;
+  font-family: "Courier New", monospace;
+  font-size: 0.9rem;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--dusty-pink);
+  transition:
+    background-color 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.pixel-button:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--rose);
+}
+
+.pixel-button:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--dusty-pink);
+}
+
+.pixel-button:disabled {
+  color: #5e4b55;
+  background: #e4dce0;
+  border-color: #887480;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #a85878;
+  outline-offset: 4px;
+}
+
+.button-stack {
+  display: grid;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.primary-button {
+  color: var(--white);
+  background: var(--cherry);
+}
+
+.primary-button:hover {
+  background: var(--dark-cherry);
+}
+
+.surprise-button {
+  color: var(--dark-cherry);
+  background: var(--dusty-pink);
+}
+
+.surprise-button:hover {
+  background: #efb4cb;
+}
+
+.studio-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 28px;
+  padding: 16px;
+  background: var(--light-pink);
+  border-left: 4px solid var(--rose);
+}
+
+.studio-note span {
+  color: var(--cherry);
+  font-size: 1.2rem;
+}
+
+.studio-note p {
+  margin: 0;
+  color: #684659;
+  font-size: 0.85rem;
+}
+
+/* Interaction 3: I made a display that changes with the chosen animal. */
+.pet-screen {
+  margin-top: 20px;
+  padding: 18px;
+  background: var(--soft-rose);
+  border: 4px double var(--cherry);
+  text-align: center;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 19px,
+      rgba(119, 47, 72, 0.06) 20px
+    );
+}
+
+.screen-decoration {
+  color: var(--cherry);
+  font-size: 1rem;
+  letter-spacing: 4px;
+}
+
+.animal-emoji {
+  margin: 12px 0;
+  font-size: clamp(4.5rem, 8vw, 6rem);
+  line-height: 1.3;
+  filter: drop-shadow(3px 4px 0 rgba(69, 27, 42, 0.15));
+}
+
+.pet-label {
+  margin: 8px 0 0;
+  color: var(--cherry);
+  font-family: "Courier New", monospace;
+  font-size: 0.8rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* I made the generated name look like a little name ticket. */
+.name-ticket {
+  margin-top: 20px;
+  padding: 20px 12px;
+  background: var(--light-pink);
+  border: 3px dashed var(--cherry);
+  text-align: center;
+}
+
+.ticket-label {
+  margin: 0;
+  color: var(--cherry);
+  font-family: "Courier New", monospace;
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+#pet-name {
+  margin: 16px 0;
+  color: var(--cherry);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+#result-message {
+  margin: 0;
+  color: #684659;
+  font-size: 0.9rem;
+}
+
+/* Interaction 2: I replaced the retry text with a real button. */
+/* Interaction 3: I also added the Copy Name button. */
+.result-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.retry-button {
+  color: var(--dark-cherry);
+  background: var(--light-pink);
+  border-style: dashed;
+}
+
+.retry-button:hover {
+  background: var(--dusty-pink);
+}
+
+.copy-button {
+  color: var(--white);
+  background: var(--dark-cherry);
+}
+
+.copy-button:hover:not(:disabled) {
+  background: var(--cherry);
+}
+
+.copy-message {
+  min-height: 25px;
+  margin: 15px 0 0;
+  color: var(--cherry);
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.name-counter {
+  margin: 10px 0 0;
+  color: #684659;
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+/* Decorative bottom section */
+.bottom-banner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin: 0 28px 28px;
+  padding: 20px;
+  color: var(--dark-cherry);
+  background: var(--soft-rose);
+  border: 2px dashed var(--rose);
+  text-align: center;
+}
+
+.bottom-banner p {
+  max-width: 600px;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.bottom-banner span {
+  color: var(--cherry);
+  font-size: 1.5rem;
+}
+
+.site-footer {
+  padding: 22px;
+  color: #f9e6ee;
+  background: var(--dark-cherry);
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 4px 0;
+  font-size: 0.8rem;
+}
+
+.site-footer p:first-child {
+  color: #ffd1e2;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* Interaction 3: I made the panels stack on smaller screens. */
+@media (max-width: 760px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-shell {
+    width: calc(100% - 20px);
+    margin: 10px auto;
+    border-width: 3px;
+    box-shadow: 4px 4px 0 var(--deep-cherry);
+  }
+
+  .top-strip {
+    padding: 10px 12px;
+    font-size: 0.65rem;
+  }
+
+  .hero {
+    padding: 28px 14px;
+  }
+
+  .hero-icons {
+    gap: 14px;
+  }
+
+  .hero-tags {
+    gap: 7px;
+  }
+
+  .hero-tags span {
+    font-size: 0.65rem;
+  }
+
+  .main-layout {
+    padding: 16px;
+    gap: 18px;
+  }
+
+  .panel {
+    padding: 17px;
+    box-shadow: 3px 3px 0 var(--dusty-pink);
+  }
+
+  .panel-heading h2 {
+    font-size: 1.1rem;
+  }
+
+  .result-buttons {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .bottom-banner {
+    margin: 0 16px 16px;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  .bottom-banner span {
+    font-size: 1rem;
+  }
+}
+
+/* I turned off button movement for people who prefer less motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .pixel-button {
+    transition: none;
+  }
+
+  .pixel-button:hover:not(:disabled),
+  .pixel-button:active:not(:disabled) {
+    transform: none;
+  }
+}

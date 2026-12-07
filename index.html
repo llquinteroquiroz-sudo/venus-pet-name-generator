@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#451b2a" />
+    <title>Pancho's Pet Name Generator | Pixel Pet Boutique</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+
+  <body>
+    <!-- Interaction 1: I made a retro pet name generator inspired by my love for animals. -->
+    <main class="page-shell">
+      <header class="site-header">
+        <div class="top-strip">
+          <span>♥ PIXEL PET BOUTIQUE ♥</span>
+          <span class="edition">EST. 2026</span>
+        </div>
+
+        <div class="hero">
+          <div class="hero-icons" aria-hidden="true">
+            <span>✦</span>
+            <span>🐈</span>
+            <span>♡</span>
+            <span>🐓</span>
+            <span>✦</span>
+          </div>
+
+          <p class="eyebrow">WELCOME TO PANCHO'S BOUTIQUE</p>
+          <h1>Pancho's<br />Pet Name Generator</h1>
+
+          <p class="tagline">
+            A little name boutique for every paw, feather, and friend!
+          </p>
+
+          <div class="hero-tags" aria-label="Generator features">
+            <span>✿ 13 PETS</span>
+            <span>✦ 8 STYLES</span>
+            <span>♡ 128 NAMES</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="main-layout">
+        <!-- Interaction 1: I added options for pets and different name styles. -->
+        <section class="panel controls-panel" aria-labelledby="generator-title">
+          <div class="panel-heading">
+            <span class="panel-icon" aria-hidden="true">✿</span>
+            <h2 id="generator-title">The Name Studio</h2>
+            <span class="panel-number">01</span>
+          </div>
+
+          <p class="panel-description">
+            Every pet deserves a name that fits their personality. Pick your
+            favorites below!
+          </p>
+
+          <div class="field">
+            <label for="animal">01 / Choose your pet</label>
+            <select id="animal">
+              <option value="cat">🐱 Cat</option>
+              <option value="dog">🐶 Dog</option>
+              <option value="rabbit">🐰 Rabbit</option>
+              <option value="duck">🦆 Duck</option>
+              <option value="chicken">🐔 Chicken</option>
+              <option value="goat">🐐 Goat</option>
+              <option value="cow">🐮 Cow</option>
+              <option value="sheep">🐑 Sheep</option>
+              <option value="pig">🐷 Pig</option>
+              <option value="horse">🐴 Horse</option>
+              <option value="bird">🐦 Bird</option>
+              <option value="guinea pig">🐹 Guinea Pig</option>
+              <option value="other pet">🐾 Other Pet</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="style">02 / Choose a name style</label>
+            <select id="style">
+              <option value="cute">🎀 Cute & Sweet</option>
+              <option value="funny">😂 Funny & Silly</option>
+              <option value="fancy">👑 Fancy & Elegant</option>
+              <option value="hispanic">🌸 Spanish & Hispanic</option>
+              <option value="food">🍓 Food Inspired</option>
+              <option value="nature">🌿 Nature Inspired</option>
+              <option value="vintage">🕰️ Vintage & Classic</option>
+              <option value="magical">✨ Magical & Fantasy</option>
+            </select>
+          </div>
+
+          <div class="button-stack">
+            <button
+              id="generate-btn"
+              class="pixel-button primary-button"
+              type="button"
+            >
+              ✨ GENERATE NAME
+            </button>
+
+            <!-- Interaction 3: I added a button that randomizes both dropdowns. -->
+            <button
+              id="surprise-btn"
+              class="pixel-button surprise-button"
+              type="button"
+            >
+              🎲 SURPRISE ME!
+            </button>
+          </div>
+
+          <div class="studio-note">
+            <span aria-hidden="true">♥</span>
+            <p>
+              Can't decide? Surprise Me picks a different pet and name style!
+            </p>
+          </div>
+        </section>
+
+        <section class="panel result-panel" aria-labelledby="result-title">
+          <div class="panel-heading">
+            <span class="panel-icon" aria-hidden="true">♡</span>
+            <h2 id="result-title">The Name Reveal</h2>
+            <span class="panel-number">02</span>
+          </div>
+
+          <div class="pet-screen">
+            <div class="screen-decoration" aria-hidden="true">
+              ✦ &nbsp; ♡ &nbsp; ✧ &nbsp; ♡ &nbsp; ✦
+            </div>
+
+            <!-- Interaction 3: I made the emoji match the selected animal. -->
+            <div id="animal-emoji" class="animal-emoji" aria-hidden="true">
+              🐱
+            </div>
+
+            <p id="pet-label" class="pet-label">YOUR CAT IS READY!</p>
+          </div>
+
+          <!-- I kept the name result readable for screen readers. -->
+          <div
+            class="name-ticket"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <p class="ticket-label">✦ YOUR PET'S NEW NAME ✦</p>
+
+            <h3 id="pet-name">???</h3>
+
+            <p id="result-message">Your new pet name will appear here!</p>
+          </div>
+
+          <!-- Interaction 2: I fixed the retry feature by making it a real button. -->
+          <div class="result-buttons">
+            <button
+              id="retry-btn"
+              class="pixel-button retry-button"
+              type="button"
+            >
+              ♡ TRY ANOTHER
+            </button>
+
+            <!-- Interaction 3: I added a button to copy a name I like. -->
+            <button
+              id="copy-btn"
+              class="pixel-button copy-button"
+              type="button"
+              disabled
+            >
+              📋 COPY NAME
+            </button>
+          </div>
+
+          <p
+            id="copy-message"
+            class="copy-message"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+          <p id="name-counter" class="name-counter">
+            16 names available in this style
+          </p>
+        </section>
+      </div>
+
+      <section class="bottom-banner" aria-label="About the generator">
+        <span aria-hidden="true">✿</span>
+        <p>
+          Made for the little companions that make life sweeter. From cats and
+          dogs to chickens, ducks, and more!
+        </p>
+        <span aria-hidden="true">✿</span>
+      </section>
+
+      <footer class="site-footer">
+        <p>♥ PANCHO'S PET NAME GENERATOR ♥</p>
+        <p>Made with love for every paw, feather, and friend.</p>
+      </footer>
+    </main>
+  </body>
+</html>
